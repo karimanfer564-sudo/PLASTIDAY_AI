@@ -149,4 +149,3 @@ def create_app(service: ModelService | None = None) -> FastAPI:
 
 
 app = create_app()
-
