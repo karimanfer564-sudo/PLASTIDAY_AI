@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pt
+*.part
+.runtime/
+datasets/
+runs/
+*.log
+.DS_Store
+test-results/
+node_modules/
