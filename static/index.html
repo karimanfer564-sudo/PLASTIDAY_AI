@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototype local d'inspection visuelle assistée par IA — PLASTIDAY SARLAU.">
+  <title>PLASTIDAY SARLAU · Inspection visuelle</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Aller à l'inspection</a>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="PLASTIDAY SARLAU, accueil">
+      <span class="brand-mark" aria-hidden="true">P<span></span></span>
+      <span>PLASTIDAY<small>SARLAU</small></span>
+    </a>
+    <div class="sidebar-label">ESPACE OPÉRATEUR</div>
+    <nav aria-label="Navigation principale">
+      <a class="nav-item active" href="#workspace" aria-current="page"><span aria-hidden="true">▣</span> Inspection visuelle</a>
+      <a class="nav-item" href="#model-card"><span aria-hidden="true">◇</span> Modèle &amp; limites</a>
+      <button class="nav-item" id="help-button" type="button"><span aria-hidden="true">?</span> Guide d'utilisation</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="local-dot"></span> Traitement sur cet ordinateur<p>Projet BTS · Développement de<br>l'Intelligence Artificielle</p><span class="version">PROTOTYPE PÉDAGOGIQUE · V1.0</span></div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar"><span>Contrôle qualité <span class="separator">/</span> <strong>Inspection visuelle</strong></span><span class="status-chip" id="backend-status" role="status">Connexion au serveur…</span></header>
+    <main id="workspace">
+      <div class="page-heading"><div><p class="eyebrow">VISION PAR ORDINATEUR</p><h1>Un regard précis sur vos images.</h1><p class="subtitle">Importez une image, lancez l'analyse et examinez les détections du modèle.</p></div><span class="outline-chip">Analyse locale</span></div>
+      <div id="error-banner" class="alert error" role="alert" hidden></div>
+      <div class="notice" id="model-notice"><span class="notice-symbol" aria-hidden="true">i</span><div><strong>Une aide à l'inspection, avec des limites explicites.</strong><p id="limitation-text">Les détections et leurs scores ne constituent pas un verdict de conformité.</p></div></div>
+
+      <div class="workspace-grid">
+        <section class="card upload-card" aria-labelledby="upload-title">
+          <div class="section-heading"><span class="step">01</span><div><h2 id="upload-title">Image à inspecter</h2><p>Une image fixe par analyse</p></div></div>
+          <div id="drop-zone" class="drop-zone">
+            <svg class="upload-icon" width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true"><rect x="6" y="6" width="40" height="40" rx="10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M26 35V17m-7 7 7-7 7 7M16 34v4h20v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong>Déposez votre image ici</strong><span>ou sélectionnez-la sur votre ordinateur</span>
+            <label class="button secondary file-label" for="file-input">Choisir une image</label>
+            <input id="file-input" class="visually-hidden" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="file-hint">
+            <small id="file-hint">JPG, PNG, WEBP · 12 Mio max. · 20 MP max.</small>
+          </div>
+          <div class="file-info" id="file-info" hidden><div><strong id="file-name"></strong><small id="file-size"></small></div><button class="text-button danger" id="remove-button" type="button" aria-label="Retirer l'image sélectionnée">Retirer</button></div>
+          <div class="threshold"><label for="confidence">Seuil de confiance du modèle <output id="confidence-value" for="confidence">45 %</output></label><input id="confidence" type="range" min="5" max="95" value="45" step="1"><div class="range-labels"><span>Plus de détections</span><span>Plus sélectif</span></div><p>Ce seuil filtre les détections. Il ne mesure pas la conformité du produit.</p></div>
+          <button class="button primary" id="analyze-button" disabled type="button"><span id="button-icon" aria-hidden="true">↗</span><span id="button-label">Lancer l'analyse</span></button>
+          <p class="action-hint" id="action-hint" role="status">Vérification du modèle…</p>
+        </section>
+
+        <section class="card image-card" aria-labelledby="image-title">
+          <div class="image-card-top"><h2 id="image-title">Vue d'inspection</h2><div class="view-toggle" role="group" aria-label="Vue de l'image"><button id="original-tab" type="button" aria-pressed="true">Originale</button><button id="annotated-tab" type="button" aria-pressed="false" disabled>Détections</button></div></div>
+          <div class="image-stage" id="image-stage" aria-busy="false">
+            <div class="empty-state" id="image-placeholder"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M24 12H12v12m44-12h12v12M12 56v12h12m44-12v12H56" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="24" y="25" width="32" height="30" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="34" cy="35" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m27 50 10-10 7 6 5-4 5 8" stroke="currentColor" stroke-width="1.5"/></svg><h3>Votre image apparaîtra ici</h3><p>Les annotations s'afficheront après une analyse réussie.</p></div>
+            <img id="inspection-image" alt="Aperçu de l'image sélectionnée" hidden>
+            <div class="loading-overlay" id="loading-overlay" role="status" hidden><span class="spinner"></span><strong>Analyse par le modèle…</strong><span>Le premier calcul peut prendre plus de temps.</span></div>
+          </div>
+          <div class="image-footer"><span id="image-meta">Aucune image sélectionnée</span><a id="download-image" class="text-button" hidden download="inspection-annotee.jpg">Télécharger l'image annotée ↓</a></div>
+        </section>
+      </div>
+
+      <section class="card results-card" aria-labelledby="results-title">
+        <div class="results-heading"><div class="section-heading"><span class="step">02</span><div><h2 id="results-title">Résultats de l'analyse</h2><p id="result-caption">Les résultats s'afficheront après l'inférence.</p></div></div><button id="export-button" type="button" class="button secondary compact" disabled>Exporter le résultat JSON ↓</button></div>
+        <div id="results-empty" class="results-empty">Aucune analyse effectuée. Sélectionnez une image pour commencer.</div>
+        <div id="results-content" hidden>
+          <div class="metrics"><div><span>Détections</span><strong id="detection-count">—</strong></div><div><span>Dimensions analysées</span><strong id="result-dimensions">—</strong></div><div><span>Modèle utilisé</span><strong id="result-model">—</strong></div><div><span>Traitement mesuré</span><strong id="result-time">—</strong></div></div>
+          <div class="verdict"><strong id="verdict-text"></strong><p id="signal-text"></p></div>
+          <p id="no-detections" class="no-detections" hidden>Aucun objet détecté au seuil choisi. Cela ne signifie pas que le produit est conforme.</p>
+          <div class="table-wrap" id="detections-wrap"><table><caption class="visually-hidden">Classes et scores réellement retournés par le modèle</caption><thead><tr><th scope="col">Repère</th><th scope="col">Classe du modèle</th><th scope="col">Confiance du modèle</th><th scope="col">Boîte (x1, y1, x2, y2)</th></tr></thead><tbody id="detections-body"></tbody></table></div>
+          <p class="table-note">Les repères correspondent aux boîtes sur l'image. Les noms de classes sont conservés tels qu'ils figurent dans le modèle.</p>
+        </div>
+      </section>
+
+      <section class="card model-card" id="model-card" aria-labelledby="model-title"><div><p class="eyebrow">TRANSPARENCE DU MODÈLE</p><h2 id="model-title">Savoir ce qui est réellement analysé.</h2><p id="model-description">Lecture de la configuration du serveur…</p><div id="model-warnings"></div></div><div class="model-details"><div><span>Poids sélectionnés</span><strong id="model-name">—</strong></div><div><span>Classes disponibles</span><strong id="class-count">—</strong></div><div><span>Règle de signalement</span><strong id="rule-state">—</strong></div><details><summary>Voir les classes et l'empreinte du modèle</summary><p id="class-list"></p><small>SHA-256</small><code id="model-hash">—</code></details><button id="refresh-status" class="text-button" type="button">Actualiser l'état du serveur ↻</button></div></section>
+      <footer>PLASTIDAY SARLAU <span>·</span> Système intelligent de contrôle qualité visuel industriel <span>·</span> Prototype BTS</footer>
+    </main>
+  </div>
+
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">Votre première inspection</h2><button id="close-help" class="text-button" type="button" aria-label="Fermer le guide">Fermer ×</button></div><ol><li><strong>Vérifiez le modèle.</strong> Le statut doit indiquer qu'un modèle est chargé. Si nécessaire, suivez le guide Windows inclus dans le projet.</li><li><strong>Choisissez une image.</strong> Prenez une photo nette, avec un éclairage et un cadrage adaptés.</li><li><strong>Réglez le seuil.</strong> Commencez à 45 %. Un seuil élevé peut masquer des objets réellement présents.</li><li><strong>Lancez l'analyse.</strong> Les boîtes, classes et scores proviennent du modèle chargé.</li><li><strong>Examinez les limites.</strong> Ni le score d'une boîte ni l'absence de détection ne prouvent la conformité.</li></ol><p>Vous pouvez exporter le résultat JSON et l'image annotée. Les analyses ne sont pas conservées dans un historique permanent par cette application.</p></dialog>
+  <noscript>Activez JavaScript pour utiliser cette interface.</noscript>
+</body>
+</html>

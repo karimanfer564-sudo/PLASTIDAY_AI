@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "model_sha256": "",
+  "defect_classes": [],
+  "minimum_confidence": 0.6,
+  "validation_reference": "",
+  "rule_version": ""
+}

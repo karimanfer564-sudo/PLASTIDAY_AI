@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Accueil, modèle réel et bouton désactivé sans image",
+    "Inférence réelle, chargement, nombre de lignes et verdict indisponible",
+    "Export JSON et bascule originale / détections",
+    "Tablette 820 px et mobile 390 px sans débordement de page",
+    "Modification de seuil : résultats anciens effacés",
+    "Retrait et rejet d’un fichier image corrompu",
+    "Glisser-déposer : fichier réellement sélectionné",
+    "Guide ouvert et fermé au clavier",
+    "Arrêt réel du serveur : état hors ligne, aucun appel externe ni erreur JavaScript"
+  ],
+  "javascript_errors": [],
+  "external_requests": [],
+  "browser": "134.0.6998.35"
+}

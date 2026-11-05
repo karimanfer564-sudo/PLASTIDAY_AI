@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "C:\\Users\\asus\\Desktop\\PLASTIDAY_AI\\PLASTIDAY_AI\\datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "8de480fb9c70dc6c1a7a31c2e54935f8492a94c438f85f977bb26a3dc378834e",
+  "sync": false,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}
